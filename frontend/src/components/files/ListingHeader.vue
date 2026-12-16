@@ -354,4 +354,17 @@ p:hover i,
 p:hover {
   font-weight: 700;
 }
+
+/* Phones: keep sorting available (this header is the only sort control)
+   but as a slim row instead of a tall card */
+@media (width <= 768px) {
+  .listing-item-header {
+    padding: 0.4em 0.75em;
+    font-size: 0.85em;
+  }
+
+  i {
+    font-size: 1.1em;
+  }
+}
 </style>

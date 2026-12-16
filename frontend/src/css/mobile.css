@@ -4,6 +4,8 @@
     --listing-col-gap: 0.5rem;
     --listing-col-size: 5rem;
     --listing-col-modified: 8rem;
+    /* slimmer app top bar on phones (still includes the top safe-area inset) */
+    --header-height: calc(3.25em + var(--safe-area-top));
   }
 
   /* .name-related rules, ordered by ascending specificity */
@@ -86,5 +88,40 @@
   }
   body.rtl .dashboard .row {
     margin-right: unset;
+  }
+}
+
+/* Normal view on phones: compact rows instead of tall cards.
+   Kept in its own block after the rules above (Biome noDescendingSpecificity).
+   Small icon, name on one line, size and date side by side below it.
+   The icon variables override the inline ones set by useListingLayout,
+   which scale with the desktop size slider. */
+@media (width <= 768px) {
+  .listing-items.normal .listing-item {
+    --icon-size: 2.4em;
+    --icon-font-size: 1.7em;
+
+    margin: 0.2em 0.5em;
+    padding: 0.35em 0.5em;
+  }
+  .listing-items.normal .listing-item .text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75em;
+    row-gap: 0.1em;
+    padding-left: 0.65em;
+  }
+  .listing-items.normal .listing-item .text .name {
+    flex: 0 0 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .listing-items.normal .listing-item .text :is(.size, .modified, .duration) {
+    flex: 0 1 auto;
+    font-size: 0.8em;
+    color: var(--textSecondary);
+    white-space: nowrap;
   }
 }

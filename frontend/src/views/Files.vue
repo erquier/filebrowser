@@ -818,7 +818,8 @@ export default {
 
 .progress-line {
   position: fixed;
-  top: 4em;
+  /* sits under the app top bar, whose height changes on phones */
+  top: var(--header-height);
   left: 0;
   right: 0;
   height: 1px;

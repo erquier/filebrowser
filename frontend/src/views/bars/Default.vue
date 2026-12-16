@@ -337,9 +337,16 @@ header {
 }
 
 @media (width <= 768px) {
+  /* use the width between the two buttons and match the slimmer top bar */
+  header.flexbar {
+    padding-top: calc(0.25em + var(--safe-area-top));
+    padding-bottom: 0.25em;
+  }
   .search-bar-container {
     min-width: unset;
-    max-width: 60%;
+    max-width: none;
+    height: 2.5em;
+    margin: 0 0.5em;
   }
 }
 

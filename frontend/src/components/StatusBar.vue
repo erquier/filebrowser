@@ -66,6 +66,11 @@ export default {
       return getters.showStatusBar();
     },
     showGallerySizeSlider() {
+      // On phones the normal view uses fixed compact rows (mobile.css), so the
+      // size slider has no effect there and only takes space.
+      if (getters.isMobile() && getters.viewMode() === "normal") {
+        return false;
+      }
       return getters.showGallerySizeSlider();
     },
     selectedCount() {
@@ -307,9 +312,12 @@ input[type="range"] {
 
 /* Mobile styles */
 @media (width <= 768px) {
+  /* 2.5em bar plus the bottom safe-area inset (home indicator / gesture bar) */
   #status-bar {
-    height: 3em;
-    bottom: -3em;
+    box-sizing: border-box;
+    height: calc(2.5em + var(--safe-area-bottom));
+    bottom: calc(-2.5em - var(--safe-area-bottom));
+    padding-bottom: var(--safe-area-bottom);
     font-size: 0.9em;
     box-shadow: 0 -2px 10px rgb(0 0 0 / 10%);
   }

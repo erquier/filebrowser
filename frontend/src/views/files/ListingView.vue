@@ -206,12 +206,14 @@ const containerStyles = computed(() => {
   // Dynamic padding-top: applied to the entire container (loading spinner + listing items)
   const isEmpty = numDirs.value + numFiles.value + numPinned.value === 0;
   const isRootPath = state.req.path === "/" || !state.req.path;
+  // On phones the listing header is a slimmer row (ListingHeader.vue), ~1.2em shorter
+  const headerOffset = getters.isMobile() ? 1.22 : 0;
   if (isEmpty) {
     return { "padding-top": "4.1em" }; // Empty - no files or folders
   } else if (isRootPath) {
-    return { "padding-top": "4.29em" }; // Root - no breadcrumbs showing
+    return { "padding-top": `${(4.29 - headerOffset).toFixed(2)}em` }; // Root - no breadcrumbs showing
   } else {
-    return { "padding-top": "7.51em" }; // Non-root - breadcrumbs + listing header
+    return { "padding-top": `${(7.51 - headerOffset).toFixed(2)}em` }; // Non-root - breadcrumbs + listing header
   }
 });
 const isListingView = () => getters.currentView() === "listingView";
